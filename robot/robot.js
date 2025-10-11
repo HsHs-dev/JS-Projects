@@ -54,12 +54,11 @@ class VillageState {
 
 }
 
-let first = new VillageState(
-  "Post Office",
-  [{place: "Post Office", address: "Alice's House"}]
-);
-let next = first.move("Alice's House");
-
+// let first = new VillageState(
+//   "Post Office",
+//   [{place: "Post Office", address: "Alice's House"}]
+// );
+// let next = first.move("Alice's House");
 
 function runRobot(state, robot, memory) {
   for (let turn = 0;; turn++) {
@@ -79,8 +78,12 @@ function randomPick(arr) {
   return arr[choice]
 }
 
-function randomRobot(state) {
-  return {direction: randomPick(roadGraph[state.place])}
+function randomRobot(state, memory) {
+  if (memory.length === 0) {
+    memory = mailRoute
+  }
+  // return {direction: randomPick(roadGraph[state.place])}
+  return {direction: memory[0], memory: memory.slice(1)}
 }
 
 VillageState.random = function(parcelCount = 5) {
@@ -96,4 +99,13 @@ VillageState.random = function(parcelCount = 5) {
   return new VillageState("Post Office", parcels)
 }
 
-runRobot(VillageState.random(), randomRobot)
+// runRobot(VillageState.random(), randomRobot)
+
+const mailRoute = [
+  "Alice's House", "Cabin", "Alice's House", "Bob's House",
+  "Town Hall", "Daria's House", "Ernie's House",
+  "Grete's House", "Shop", "Grete's House", "Farm",
+  "Marketplace", "Post Office"
+];
+
+runRobot(VillageState.random(), randomRobot, [])
